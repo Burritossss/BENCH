@@ -15,7 +15,7 @@ def nop(cpu:CPU): # No Operation (Does nothing)
 
 def jmp_a(cpu:CPU): # Jump Absolute (Jumps to the address defined by two bytes in memory)
     address = Memory.pull_address(cpu)
-    cpu.pc = UInt16(address.value - 1)
+    cpu.pc = UInt16(address.value)
 
 # === A register instructions ===
 
@@ -47,11 +47,9 @@ def stx_a(cpu:CPU): # Store X absolute (Stores X register at an address defined 
 
 def inx(cpu:CPU): # Increment X (Increments the X register by one)
     cpu.x += 1
-    Registers.increment_pc(cpu)
 
 def dex(cpu:CPU): # Decrement X (Decrements the X register by one)
     cpu.x -= 1
-    Registers.increment_pc(cpu)
 
 # === Y register instructions ===
 
@@ -69,11 +67,9 @@ def sty_a(cpu:CPU): # Store Y absolute (Stores Y register at an address defined 
 
 def iny(cpu:CPU): # Increment Y (Increments the Y register by one)
     cpu.y += 1
-    Registers.increment_pc(cpu)
 
 def dey(cpu:CPU): # Decrement Y (Decrements the Y register by one)
     cpu.y -= 1
-    Registers.increment_pc(cpu)
 
 # === Memory Manipulation ===
 
@@ -96,8 +92,8 @@ The format is <opcode>:<function without parenthesis>
 '''
 INSTRUCTION_TABLE:dict[int,FunctionType] = {
     0x00:nop, 0x01:jmp_a, # Program Execution instructions 
-    0x01:lda_i, 0x02:lda_a, 0x03:sta_a,                     # A register manipulation instructions
-    0x11:ldx_i, 0x12:ldx_a, 0x13:stx_a, 0x14:inx, 0x15:dex, # X register manipulation instructions
-    0x21:ldy_i, 0x22:ldy_a, 0x23:sty_a, 0x24:iny, 0x25:dey, # Y register manipulation instructions
-    0x31:inc_a, 0x32:dec_a, # Memory manipulation instructions
+    0x11:lda_i, 0x12:lda_a, 0x13:sta_a,                     # A register manipulation instructions
+    0x21:ldx_i, 0x22:ldx_a, 0x23:stx_a, 0x24:inx, 0x25:dex, # X register manipulation instructions
+    0x31:ldy_i, 0x32:ldy_a, 0x33:sty_a, 0x34:iny, 0x35:dey, # Y register manipulation instructions
+    0x41:inc_a, 0x42:dec_a, # Memory manipulation instructions
 }

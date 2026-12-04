@@ -27,5 +27,5 @@ class Memory:
         upper = cpu.fetch_from_bus(cpu.pc)
         Registers.increment_pc(cpu)
 
-        address = lower | (upper << 8)
+        address = lower.value | (upper.value << 8)
         return UInt16(address)

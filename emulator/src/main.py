@@ -18,7 +18,7 @@ def debug():
 
     # Define a program and write the program to ROM space in memory
     program:list[int] = [
-        0x01, 0x20
+        0x24, 0x01, 0x00, 0x20
     ]
     memory.write_program(program, (0x00, 0x20)) # Write the program and set the start address to 0x2000
 
@@ -27,7 +27,7 @@ def debug():
     # Loop
     while True:
         cpu.fetch_decode_execute() # Tick the cpu once
-        print(f"A: 0x{cpu.a.value:02x}; X: 0x{cpu.x.value:02x}; Y: 0x{cpu.y.value:02x}; PC: 0x{cpu.pc.value:02x}")
+        print(f"A: 0x{cpu.a.value:02x}; X: 0x{cpu.x.value:02x}; Y: 0x{cpu.y.value:02x}; PC: 0x{cpu.pc.value:04x}")
         
         inp = input().lower()
         match inp: # Check what the user has input
@@ -49,10 +49,21 @@ def debug():
                                 memory.write_program(program, (0x00, 0x20))
                                 cpu.reset()
                                 break
+                            case "help":
+                                print('''
+0x00:nop, 0x01:jmp_a, 
+0x11:lda_i, 0x12:lda_a, 0x13:sta_a,
+0x21:ldx_i, 0x22:ldx_a, 0x23:stx_a, 0x24:inx, 0x25:dex, 
+0x31:ldy_i, 0x32:ldy_a, 0x33:sty_a, 0x34:iny, 0x35:dey,
+0x41:inc_a, 0x42:dec_a,
+
+''')
                             case "list":
                                 for progcode in new_program:
                                     print(progcode)
                                 print()
+                            case "":
+                                pass
                             case _:
                                 print("Invalid code")
             case _:
