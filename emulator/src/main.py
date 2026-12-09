@@ -26,12 +26,16 @@ from chips.cpu import CPU # Import CPU class
 from chips.memory import SRAM # Import SRAM class
 from chips.systembus import SystemBus # Import System Bus class
 
+# ========== Textual ==========
+
 class BENCH(App): # Textual app class
     """Textual graphics mode for BENCH"""
     def compose(self) -> ComposeResult:
         """Compose the widgets for the TUI"""
         yield Header()
         yield Footer()
+
+# ========== Textual ==========
 
 def debug():
     # Initialize the system bus
