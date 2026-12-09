@@ -4,10 +4,34 @@ The BENCH emulator.
 A high level, easy to modify and play with, moddable custom 8-bit emulator.
 '''
 
+# Import system stuff
+import sys
+
+# Import graphics library
+try:
+    from textual.app import App, ComposeResult # Import App and ComposeResult from textual.app
+    from textual.widgets import Header, Footer # Import Header and Footer widgets from textual.widgets
+except Exception as e: # Check for an exception
+    # If there IS an exception, handle it.
+    print(f"Unable to initialize textual. {e}")
+    print("Please relaunch in text mode:")
+    print("<howevertolaunchprogram> --text")
+    print("Press enter to continue")
+    input()
+    sys.exit(1)
+    # and tell the user it can't load textual and to try launching in text mode
+
 # Import the chip libraries
 from chips.cpu import CPU # Import CPU class
 from chips.memory import SRAM # Import SRAM class
 from chips.systembus import SystemBus # Import System Bus class
+
+class BENCH(App): # Textual app class
+    """Textual graphics mode for BENCH"""
+    def compose(self) -> ComposeResult:
+        """Compose the widgets for the TUI"""
+        yield Header()
+        yield Footer()
 
 def debug():
     # Initialize the system bus
@@ -33,7 +57,7 @@ def debug():
         match inp: # Check what the user has input
             case "exit": # Check if exit has been typed
                 break
-            case "prog":
+            case "prog": # Program mode
                 print("Programming:\n")
                 program.clear()
                 new_program:list[int] = []
@@ -70,4 +94,11 @@ def debug():
                 pass
 
 if __name__ == "__main__":
-    debug()
+    if "--text" in sys.argv: # Check if the text flag is enabled
+        debug()
+        sys.exit(0)
+    elif "--help" in sys.argv: # Check if help flag is enabled
+        print("uhm... figure it out or smth idk")
+    
+    app = BENCH()
+    app.run()
