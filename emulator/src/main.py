@@ -10,16 +10,16 @@ import sys
 # Import graphics library
 try:
     from textual.app import App, ComposeResult # Import App and ComposeResult from textual.app
-    from textual.widgets import Header, Footer # Import Header and Footer widgets from textual.widgets
+    # Import widgets from textual.widgets
+    from textual.widgets import Header, Footer, Button, Tab, Tabs
+    from textual.containers import Horizontal 
 except Exception as e: # Check for an exception
     # If there IS an exception, handle it.
     print(f"Unable to initialize textual. {e}")
-    print("Please relaunch in text mode:")
-    print("<howevertolaunchprogram> --text")
     print("Press enter to continue")
     input()
     sys.exit(1)
-    # and tell the user it can't load textual and to try launching in text mode
+    # and tell the user it can't load textual
 
 # Import the chip libraries
 from chips.cpu import CPU # Import CPU class
@@ -28,11 +28,29 @@ from chips.systembus import SystemBus # Import System Bus class
 
 # ========== Textual ==========
 
+class Toolbar(Horizontal):
+    """Toolbar at the top of the application"""
+    DEFAULT_CSS = """
+    .toolbar {
+            height: 1;
+    }
+
+    .toolbar Button {
+            margin-right: 1;
+    }
+"""
+    def compose(self) -> ComposeResult:
+        """Compose the tabs for the toolbar"""
+        with Horizontal(classes="toolbar"):
+            yield Button("Quit", compact=True)
+            yield Button("Load ROM", compact=True)
+
 class BENCH(App): # Textual app class
     """Textual graphics mode for BENCH"""
     def compose(self) -> ComposeResult:
         """Compose the widgets for the TUI"""
         yield Header()
+        yield Toolbar()
         yield Footer()
 
 # ========== Textual ==========
@@ -98,11 +116,5 @@ def debug():
                 pass
 
 if __name__ == "__main__":
-    if "--text" in sys.argv: # Check if the text flag is enabled
-        debug()
-        sys.exit(0)
-    elif "--help" in sys.argv: # Check if help flag is enabled
-        print("uhm... figure it out or smth idk")
-    
     app = BENCH()
     app.run()
