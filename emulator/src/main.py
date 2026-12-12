@@ -11,8 +11,8 @@ import sys
 try:
     from textual.app import App, ComposeResult # Import App and ComposeResult from textual.app
     # Import widgets from textual.widgets
-    from textual.widgets import Header, Footer, Button, Tab, Tabs
-    from textual.containers import Horizontal 
+    from textual.widgets import Header, Footer, Button
+    from textual.containers import Horizontal
 except Exception as e: # Check for an exception
     # If there IS an exception, handle it.
     print(f"Unable to initialize textual. {e}")
@@ -31,19 +31,20 @@ from chips.systembus import SystemBus # Import System Bus class
 class Toolbar(Horizontal):
     """Toolbar at the top of the application"""
     DEFAULT_CSS = """
-    .toolbar {
-            height: 1;
+    Toolbar {
+        height: 1;
+        margin-bottom: 1;
     }
 
-    .toolbar Button {
-            margin-right: 1;
+    Toolbar Button {
+        min-width: 0;
+        background-tint: $background;
     }
 """
     def compose(self) -> ComposeResult:
         """Compose the tabs for the toolbar"""
-        with Horizontal(classes="toolbar"):
-            yield Button("Quit", compact=True)
-            yield Button("Load ROM", compact=True)
+        yield Button("Quit", compact=True)
+        yield Button("Load ROM", compact=True)
 
 class BENCH(App): # Textual app class
     """Textual graphics mode for BENCH"""
