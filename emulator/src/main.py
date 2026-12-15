@@ -26,7 +26,7 @@ from chips.cpu import CPU # Import CPU class
 from chips.memory import SRAM # Import SRAM class
 from chips.systembus import SystemBus # Import System Bus class
 
-# ========== Curses ==========
+# ========== Textual ==========
 
 class Toolbar(Horizontal):
     """Toolbar at the top of the application"""
@@ -106,7 +106,7 @@ class BENCH(App): # Textual app class
             yield MainWindowWidget()
         yield Footer()
 
-# ========== Curses ==========
+# ========== Textual ==========
 
 def debug():
     # Initialize the system bus
