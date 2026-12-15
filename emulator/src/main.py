@@ -11,8 +11,8 @@ import sys
 try:
     from textual.app import App, ComposeResult # Import App and ComposeResult from textual.app
     # Import widgets from textual.widgets
-    from textual.widgets import Header, Footer, Button
-    from textual.containers import Horizontal
+    from textual.widgets import Header, Footer, Button, Static, TabbedContent, TabPane
+    from textual.containers import Horizontal, VerticalGroup, Center
 except Exception as e: # Check for an exception
     # If there IS an exception, handle it.
     print(f"Unable to initialize textual. {e}")
@@ -26,7 +26,7 @@ from chips.cpu import CPU # Import CPU class
 from chips.memory import SRAM # Import SRAM class
 from chips.systembus import SystemBus # Import System Bus class
 
-# ========== Textual ==========
+# ========== Curses ==========
 
 class Toolbar(Horizontal):
     """Toolbar at the top of the application"""
@@ -46,15 +46,67 @@ class Toolbar(Horizontal):
         yield Button("Quit", compact=True)
         yield Button("Load ROM", compact=True)
 
+class Title(Center):
+    """Title for UIs"""
+    def compose(self) -> ComposeResult:
+        yield Static("")
+
+class ExecutionTab(VerticalGroup):
+    """Execution controls tab"""
+    DEFAULT_CSS = """
+    .title {
+        align: center top;
+    }
+
+    .button_step {
+        height: 1;
+        margin: 1;
+    }
+"""
+    def compose(self) -> ComposeResult:
+        yield Static("Execution", classes="title")
+        yield Button("Step", compact=True, classes="button_step")
+
+class ToolsWindowWidget(Static):
+    """Tab Bar for the Tools section of the TUI"""
+    DEFAULT_CSS = """
+    ToolsWindowWidget {
+        width: 20%;
+        height: 100%;
+        border: solid gray;
+    }
+""" 
+    def compose(self) -> ComposeResult:
+        with TabbedContent():
+            with TabPane("Execution"):
+                yield ExecutionTab()
+
+class MainWindowWidget(Static):
+    """Tab Bar for the Tools section of the TUI"""
+    DEFAULT_CSS = """
+    MainWindowWidget {
+        width: 80%;
+        height: 100%;
+        border: solid gray;
+    }
+""" 
+    def compose(self) -> ComposeResult:
+        with TabbedContent():
+            with TabPane("Test"):
+                yield Static("test")
+
 class BENCH(App): # Textual app class
     """Textual graphics mode for BENCH"""
     def compose(self) -> ComposeResult:
         """Compose the widgets for the TUI"""
         yield Header()
         yield Toolbar()
+        with Horizontal():
+            yield ToolsWindowWidget()
+            yield MainWindowWidget()
         yield Footer()
 
-# ========== Textual ==========
+# ========== Curses ==========
 
 def debug():
     # Initialize the system bus
