@@ -120,7 +120,11 @@ class BENCH(App): # Textual app class
 
 # ========== Textual ==========
 
-def debug():
+# ========== Curses ===========
+# ========== Curses ===========
+
+# ========== Text ============
+def text():
     # Initialize the system bus
     bus = SystemBus()
 
@@ -179,6 +183,8 @@ def debug():
                                 print("Invalid code")
             case _:
                 pass
+
+# ========== Text ============
 
 if __name__ == "__main__":
     app = BENCH()
