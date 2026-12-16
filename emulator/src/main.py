@@ -42,8 +42,14 @@ class Toolbar(Horizontal):
 """
     def compose(self) -> ComposeResult:
         """Compose the tabs for the toolbar"""
-        yield Button("Quit", compact=True)
+        yield Button("Quit", id="quit", compact=True)
         yield Button("Load ROM", compact=True)
+
+    def on_button_pressed(self, event: Button.Pressed) -> None:
+        button_id = event.button.id
+        if button_id == "quit":
+            sys.exit()
+
 
 class Title(Center):
     """Title for UIs"""
