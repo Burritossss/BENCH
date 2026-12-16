@@ -125,9 +125,6 @@ class BENCH(App): # Textual app class
 
 # ========== Textual ==========
 
-# ========== Curses ===========
-# ========== Curses ===========
-
 # ========== Text ============
 def text():
     # Initialize the system bus
