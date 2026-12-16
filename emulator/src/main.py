@@ -171,7 +171,7 @@ prog - starts a simple programming mode
             case "load": # Check if load has been typed
                 # Grab a program by asking the user to provide a path
                 # and then use that path to provide where the program is
-                program.clear()
+                program = []
                 program_path = input(f"Input path to program. CWD is: \"{ os.getcwd()}\". >  ")
                 with open(program_path, "rb") as file:
                     program += file.read()
@@ -179,7 +179,7 @@ prog - starts a simple programming mode
                 memory.write_program(program, (0x00, 0x20)) # Write the program and set the start address to 0x2000
             case "prog": # Program mode
                 print("Programming:\n")
-                program.clear()
+                program = []
                 new_program:list[int] = []
                 while True:
                     text_code = input()
