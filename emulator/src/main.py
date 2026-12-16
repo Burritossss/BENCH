@@ -179,6 +179,7 @@ prog - starts a simple programming mode
                 file.close()
                 program += [0] * (program_length - len(program))
                 memory.write_program(program, (0x00, 0x20)) # Write the program and set the start address to 0x2000
+                cpu.reset()
             case "prog": # Program mode
                 print("Programming:\n")
                 program_length = len(program)
