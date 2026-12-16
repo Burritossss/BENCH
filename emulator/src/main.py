@@ -11,7 +11,7 @@ import sys
 try:
     from textual.app import App, ComposeResult # Import App and ComposeResult from textual.app
     # Import widgets from textual.widgets
-    from textual.widgets import Header, Footer, Button, Static, TabbedContent, TabPane
+    from textual.widgets import Button, Static, TabbedContent, TabPane
     from textual.containers import Horizontal, VerticalGroup, Center
 except Exception as e: # Check for an exception
     # If there IS an exception, handle it.
@@ -110,13 +110,11 @@ class BENCH(App): # Textual app class
     """Textual graphics mode for BENCH"""
     def compose(self) -> ComposeResult:
         """Compose the widgets for the TUI"""
-        yield Header()
         yield Toolbar()
         with Horizontal():
             yield ToolsWindowWidget()
             yield MainWindowWidget()
         yield StatusBar()
-        yield Footer()
 
 # ========== Textual ==========
 
