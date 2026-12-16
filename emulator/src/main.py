@@ -6,6 +6,7 @@ A high level, easy to modify and play with, moddable custom 8-bit emulator.
 
 # Import system stuff
 import sys
+import os
 
 # Import graphics library
 try:
@@ -131,14 +132,19 @@ class BENCH(App): # Textual app class
 def text():
     # Initialize the system bus
     bus = SystemBus()
+    print("Bus initialized")
 
     # Initialize the virtual memory chip and make it a size of 65535
     memory = SRAM(0xFFFF)
+    print("Memory initialized")
 
-    # Define a program and write the program to ROM space in memory
-    program:list[int] = [
-        0x24, 0x01, 0x00, 0x20
-    ]
+    # Grab a program by asking the user to provide a path
+    # and then use that path to provide where the program is
+    program:list[int] = []
+    program_path = input(f"Input path to program. CWD is: \"{ os.getcwd()}\". >  ")
+    with open(program_path, "rb") as file:
+        program += file.read()
+    file.close()
     memory.write_program(program, (0x00, 0x20)) # Write the program and set the start address to 0x2000
 
     bus.map_device(0, 0xFFFF, memory) # Map memory to the bus
@@ -152,6 +158,25 @@ def text():
         match inp: # Check what the user has input
             case "exit": # Check if exit has been typed
                 break
+            case "help": # Check if help has been typed
+                print("""
+exit - exits the program
+help - shows this message
+load - loads a program from the file system
+prog - starts a simple programming mode
+    exit - loads the new program and exits programming mode
+    help - shows all instructions and their bytecode
+    list - lists the bytes in the new program
+""")
+            case "load": # Check if load has been typed
+                # Grab a program by asking the user to provide a path
+                # and then use that path to provide where the program is
+                program.clear()
+                program_path = input(f"Input path to program. CWD is: \"{ os.getcwd()}\". >  ")
+                with open(program_path, "rb") as file:
+                    program += file.read()
+                file.close()
+                memory.write_program(program, (0x00, 0x20)) # Write the program and set the start address to 0x2000
             case "prog": # Program mode
                 print("Programming:\n")
                 program.clear()
@@ -170,11 +195,13 @@ def text():
                                 break
                             case "help":
                                 print('''
-0x00:nop, 0x01:jmp_a, 
-0x11:lda_i, 0x12:lda_a, 0x13:sta_a,
-0x21:ldx_i, 0x22:ldx_a, 0x23:stx_a, 0x24:inx, 0x25:dex, 
-0x31:ldy_i, 0x32:ldy_a, 0x33:sty_a, 0x34:iny, 0x35:dey,
-0x41:inc_a, 0x42:dec_a,
+<decimal code>:<instruction>
+
+0:nop, 1:jmp_a, 
+17:lda_i, 18:lda_a, 19:sta_a,
+33:ldx_i, 34:ldx_a, 35:stx_a, 36:inx, 37:dex, 
+49:ldy_i, 50:ldy_a, 51:sty_a, 52:iny, 53:dey,
+65:inc_a, 66:dec_a,
 
 ''')
                             case "list":
@@ -191,5 +218,6 @@ def text():
 # ========== Text ============
 
 if __name__ == "__main__":
-    app = BENCH()
-    app.run()
+    #app = BENCH()
+    #app.run()
+    text()
