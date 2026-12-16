@@ -33,7 +33,6 @@ class Toolbar(Horizontal):
     DEFAULT_CSS = """
     Toolbar {
         height: 1;
-        margin-bottom: 1;
     }
 
     Toolbar Button {
@@ -95,6 +94,18 @@ class MainWindowWidget(Static):
             with TabPane("Test"):
                 yield Static("test")
 
+class StatusBar(Horizontal):
+    """Status bar at the bottom of the window"""
+    DEFAULT_CSS = """
+    StatusBar {
+        height: 1;
+        width: 100%;
+    }
+"""
+    def compose(self) -> ComposeResult:
+        yield Static("Status Bar")
+
+
 class BENCH(App): # Textual app class
     """Textual graphics mode for BENCH"""
     def compose(self) -> ComposeResult:
@@ -104,6 +115,7 @@ class BENCH(App): # Textual app class
         with Horizontal():
             yield ToolsWindowWidget()
             yield MainWindowWidget()
+        yield StatusBar()
         yield Footer()
 
 # ========== Textual ==========
