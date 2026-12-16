@@ -171,15 +171,18 @@ prog - starts a simple programming mode
             case "load": # Check if load has been typed
                 # Grab a program by asking the user to provide a path
                 # and then use that path to provide where the program is
-                program = []
+                program_length = len(program)
+                program.clear()
                 program_path = input(f"Input path to program. CWD is: \"{ os.getcwd()}\". >  ")
                 with open(program_path, "rb") as file:
                     program += file.read()
                 file.close()
+                program += [0] * (program_length - len(program))
                 memory.write_program(program, (0x00, 0x20)) # Write the program and set the start address to 0x2000
             case "prog": # Program mode
                 print("Programming:\n")
-                program = []
+                program_length = len(program)
+                program.clear()
                 new_program:list[int] = []
                 while True:
                     text_code = input()
@@ -189,7 +192,7 @@ prog - starts a simple programming mode
                     except:
                         match text_code.lower():
                             case "exit":
-                                program = new_program
+                                program = new_program + [0] * (program_length - len(program))
                                 memory.write_program(program, (0x00, 0x20))
                                 cpu.reset()
                                 break
