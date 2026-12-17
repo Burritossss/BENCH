@@ -8,6 +8,8 @@ A high level, easy to modify and play with, moddable custom 8-bit emulator.
 import sys
 import os
 
+text_mode = True # Normally false but since textual mode not working fully yet
+
 # Import graphics library
 try:
     from textual.app import App, ComposeResult # Import App and ComposeResult from textual.app
@@ -17,10 +19,10 @@ try:
 except Exception as e: # Check for an exception
     # If there IS an exception, handle it.
     print(f"Unable to initialize textual. {e}")
-    print("Press enter to continue")
-    input()
-    sys.exit(1)
     # and tell the user it can't load textual
+    print("Press enter to continue into text only mode.")
+    input()
+    text_mode = True
 
 # Import the chip libraries
 from chips.cpu import CPU # Import CPU class
@@ -29,99 +31,100 @@ from chips.systembus import SystemBus # Import System Bus class
 
 # ========== Textual ==========
 
-class Toolbar(Horizontal):
-    """Toolbar at the top of the application"""
-    DEFAULT_CSS = """
-    Toolbar {
-        height: 1;
-    }
-
-    Toolbar Button {
-        min-width: 0;
-        background-tint: $background;
-    }
-"""
-    def compose(self) -> ComposeResult:
-        """Compose the tabs for the toolbar"""
-        yield Button("Quit", id="quit", compact=True)
-        yield Button("Load ROM", compact=True)
-
-    def on_button_pressed(self, event: Button.Pressed) -> None:
-        button_id = event.button.id
-        if button_id == "quit":
-            sys.exit()
-
-
-class Title(Center):
-    """Title for UIs"""
-    def compose(self) -> ComposeResult:
-        yield Static("")
-
-class ExecutionTab(VerticalGroup):
-    """Execution controls tab"""
-    DEFAULT_CSS = """
-    .title {
-        align: center top;
-    }
-
-    .button_step {
-        height: 1;
-        margin: 1;
-    }
-"""
-    def compose(self) -> ComposeResult:
-        yield Static("Execution", classes="title")
-        yield Button("Step", compact=True, classes="button_step")
-
-class ToolsWindowWidget(Static):
-    """Tab Bar for the Tools section of the TUI"""
-    DEFAULT_CSS = """
-    ToolsWindowWidget {
-        width: 20%;
-        height: 100%;
-        border: solid gray;
-    }
-""" 
-    def compose(self) -> ComposeResult:
-        with TabbedContent():
-            with TabPane("Execution"):
-                yield ExecutionTab()
-
-class MainWindowWidget(Static):
-    """Tab Bar for the Tools section of the TUI"""
-    DEFAULT_CSS = """
-    MainWindowWidget {
-        width: 80%;
-        height: 100%;
-        border: solid gray;
-    }
-""" 
-    def compose(self) -> ComposeResult:
-        with TabbedContent():
-            with TabPane("Test"):
-                yield Static("test")
-
-class StatusBar(Horizontal):
-    """Status bar at the bottom of the window"""
-    DEFAULT_CSS = """
-    StatusBar {
-        height: 1;
-        width: 100%;
-    }
-"""
-    def compose(self) -> ComposeResult:
-        yield Static("Status Bar")
-
-
-class BENCH(App): # Textual app class
-    """Textual graphics mode for BENCH"""
-    def compose(self) -> ComposeResult:
-        """Compose the widgets for the TUI"""
-        yield Toolbar()
-        with Horizontal():
-            yield ToolsWindowWidget()
-            yield MainWindowWidget()
-        yield StatusBar()
+if not text_mode:
+    class Toolbar(Horizontal):
+        """Toolbar at the top of the application"""
+        DEFAULT_CSS = """
+        Toolbar {
+            height: 1;
+        }
+    
+        Toolbar Button {
+            min-width: 0;
+            background-tint: $background;
+        }
+    """
+        def compose(self) -> ComposeResult:
+            """Compose the tabs for the toolbar"""
+            yield Button("Quit", id="quit", compact=True)
+            yield Button("Load ROM", compact=True)
+    
+        def on_button_pressed(self, event: Button.Pressed) -> None:
+            button_id = event.button.id
+            if button_id == "quit":
+                sys.exit()
+    
+    
+    class Title(Center):
+        """Title for UIs"""
+        def compose(self) -> ComposeResult:
+            yield Static("")
+    
+    class ExecutionTab(VerticalGroup):
+        """Execution controls tab"""
+        DEFAULT_CSS = """
+        .title {
+            align: center top;
+        }
+    
+        .button_step {
+            height: 1;
+            margin: 1;
+        }
+    """
+        def compose(self) -> ComposeResult:
+            yield Static("Execution", classes="title")
+            yield Button("Step", compact=True, classes="button_step")
+    
+    class ToolsWindowWidget(Static):
+        """Tab Bar for the Tools section of the TUI"""
+        DEFAULT_CSS = """
+        ToolsWindowWidget {
+            width: 20%;
+            height: 100%;
+            border: solid gray;
+        }
+    """ 
+        def compose(self) -> ComposeResult:
+            with TabbedContent():
+                with TabPane("Execution"):
+                    yield ExecutionTab()
+    
+    class MainWindowWidget(Static):
+        """Tab Bar for the Tools section of the TUI"""
+        DEFAULT_CSS = """
+        MainWindowWidget {
+            width: 80%;
+            height: 100%;
+            border: solid gray;
+        }
+    """ 
+        def compose(self) -> ComposeResult:
+            with TabbedContent():
+                with TabPane("Test"):
+                    yield Static("test")
+    
+    class StatusBar(Horizontal):
+        """Status bar at the bottom of the window"""
+        DEFAULT_CSS = """
+        StatusBar {
+            height: 1;
+            width: 100%;
+        }
+    """
+        def compose(self) -> ComposeResult:
+            yield Static("Status Bar")
+    
+    
+    class BENCH(App): # Textual app class
+        """Textual graphics mode for BENCH"""
+        def compose(self) -> ComposeResult:
+            """Compose the widgets for the TUI"""
+            yield Toolbar()
+            with Horizontal():
+                yield ToolsWindowWidget()
+                yield MainWindowWidget()
+            yield StatusBar()
 
 # ========== Textual ==========
 
@@ -219,6 +222,8 @@ prog - starts a simple programming mode
 # ========== Text ============
 
 if __name__ == "__main__":
-    #app = BENCH()
-    #app.run()
-    text()
+    if not text_mode:
+        app = BENCH()
+        app.run()
+    else:
+        text()
