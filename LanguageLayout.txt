@@ -33,5 +33,5 @@ plugin LOADED
     -- var <type> <name> = <value>
     var byte a = 0x01 -- Set the A variable as type byte and set it to 0x01
     var bytes b = 0x01, 0x02, 0x04 -- Set the variable B as bytes and give it the values of 0x01, 0x02, and 0x04
-    var byterange c = 0x01, 0x05 -- Set the variable C as a byterange and give it a range of 0x01 to 0x05
+    var byterange c = 0x01:0x05 -- Set the variable C as a byterange and give it a range of 0x01 to 0x05
 }
